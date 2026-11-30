@@ -1,5 +1,5 @@
 -- =====================================================================
--- Consulta dos 10 KPIs no Data Warehouse (banco adventureworks_dw).
+-- Consulta dos 10 KPIs no Data Warehouse (banco adventureworks_dw)
 -- As formulas estao nas views criadas pela DAG aw_dw_01_setup
 -- (dags/sql/setup/04_views_kpis.sql).
 --   docker compose exec aw-dw psql -U postgres -d adventureworks_dw -f /sql/kpis.sql
