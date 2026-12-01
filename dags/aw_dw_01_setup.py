@@ -1,13 +1,3 @@
-"""
-DAG 01 - Cria a estrutura do Data Warehouse AdventureWorks no PostgreSQL.
-
-Executar UMA vez (ou sempre que quiser recriar views). Todos os scripts sao
-idempotentes (IF NOT EXISTS / ON CONFLICT / CREATE OR REPLACE): rodar de novo
-nao apaga dados ja carregados.
-
-Fluxo:
-    criar_schemas_controle -> [criar_dim_data, criar_dimensoes] -> criar_fato_vendas -> criar_views_kpis
-"""
 from datetime import datetime
 from pathlib import Path
 
@@ -15,7 +5,6 @@ from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.sdk import dag
 
 DW_CONN = "aw_dw"
-
 
 @dag(
     dag_id="aw_dw_01_setup",
@@ -54,6 +43,5 @@ def aw_dw_01_setup():
     )
 
     criar_schemas_controle >> [criar_dim_data, criar_dimensoes] >> criar_fato_vendas >> criar_views_kpis
-
 
 aw_dw_01_setup()

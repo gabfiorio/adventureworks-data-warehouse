@@ -1,4 +1,3 @@
--- Extracao incremental: ofertas especiais / promocoes
 SELECT
     specialofferid     AS id_promocao,
     description        AS descricao,

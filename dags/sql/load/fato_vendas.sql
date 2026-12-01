@@ -1,6 +1,3 @@
--- Carga da fato: troca chaves de negocio por chaves substitutas (lookup nas
--- dimensoes), calcula medidas derivadas e faz UPSERT pelo id do item.
--- Itens novos sao inseridos; itens ja existentes que mudaram sao atualizados.
 INSERT INTO dw.fato_vendas (
     chave_data_pedido, chave_data_envio, chave_data_vencimento,
     chave_cliente, chave_produto, chave_vendedor, chave_territorio,

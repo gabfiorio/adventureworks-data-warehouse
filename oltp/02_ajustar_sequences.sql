@@ -1,7 +1,3 @@
--- Executado automaticamente pelo container aw-oltp logo apos a restauracao.
--- Os dados do AdventureWorks foram importados com IDs explicitos, entao as
--- sequences ficaram em 1. Este script as posiciona apos o maior ID de cada
--- tabela, para que novos registros (ex.: pedidos simulados) recebam IDs validos.
 DO $$
 DECLARE r RECORD;
 BEGIN

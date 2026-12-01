@@ -1,20 +1,3 @@
-"""
-DAG 02 - ETL incremental AdventureWorks (OLTP) -> Data Warehouse (Star Schema).
-
-Estrategia incremental (marca d'agua / watermark):
-  1. Para cada tabela, le em ctrl.marca_dagua a ultima data de modificacao ja carregada.
-  2. Extrai da origem SOMENTE linhas com data_modificacao > marca d'agua (novas ou alteradas).
-  3. Grava o delta na staging (stg.*), que e esvaziada a cada execucao.
-  4. Carrega dimensoes (SCD1 / upsert) e a fato (upsert por id do item).
-  5. Valida a reconciliacao origem x DW.
-  6. So entao avanca a marca d'agua. Se algo falhar antes, a proxima execucao
-     reprocessa o mesmo delta (os upserts tornam o reprocessamento seguro).
-
-Fluxo:
-    inicio -> extrair_<tabela> -> carregar_dim_<tabela> --\
-           -> extrair_vendas ------------------------------> carregar_fato_vendas
-           -> validar_reconciliacao -> atualizar_marcas_dagua -> fim
-"""
 from datetime import datetime
 from pathlib import Path
 
@@ -27,12 +10,9 @@ OLTP_CONN = "aw_oltp"
 DW_CONN = "aw_dw"
 SQL_DIR = Path(__file__).parent / "sql"
 
-# tabela de staging/dimensao -> arquivo de extracao
 DIMENSOES = ["cliente", "produto", "vendedor", "territorio", "promocao", "metodo_envio"]
 
-
 def _extrair(tabela: str) -> dict:
-    """Extrai o delta de uma tabela da origem e grava em stg.<tabela>."""
     dw = PostgresHook(postgres_conn_id=DW_CONN)
     oltp = PostgresHook(postgres_conn_id=OLTP_CONN)
 
@@ -46,7 +26,6 @@ def _extrair(tabela: str) -> dict:
         colunas = [c[0] for c in cur.description]
         linhas = cur.fetchall()
 
-    # staging guarda apenas o delta desta execucao
     dw.run(f"TRUNCATE stg.{tabela}", autocommit=True)
     if linhas:
         dw.insert_rows(
@@ -68,14 +47,13 @@ def _extrair(tabela: str) -> dict:
         "marca_nova": nova_marca.isoformat(),
     }
 
-
 @dag(
     dag_id="aw_dw_02_etl_incremental",
     description="ETL incremental AdventureWorks -> DW (Star Schema) com marca d'agua",
     schedule="@daily",
     start_date=datetime(2026, 1, 1),
     catchup=False,
-    max_active_runs=1,  # evita duas execucoes concorrentes usando a mesma staging
+    max_active_runs=1,
     template_searchpath=[str(SQL_DIR)],
     tags=["adventureworks", "dw", "etl", "incremental"],
 )
@@ -86,7 +64,6 @@ def aw_dw_02_etl_incremental():
     resultados = []
     cargas_dim = []
 
-    # ---------- Dimensoes: extrair -> carregar ----------
     for tabela in DIMENSOES:
         extrair = task(task_id=f"extrair_{tabela}")(_extrair)(tabela)
         carregar = SQLExecuteQueryOperator(
@@ -98,7 +75,6 @@ def aw_dw_02_etl_incremental():
         resultados.append(extrair)
         cargas_dim.append(carregar)
 
-    # ---------- Fato ----------
     extrair_vendas = task(task_id="extrair_vendas")(_extrair)("vendas")
     inicio >> extrair_vendas
     resultados.append(extrair_vendas)
@@ -110,10 +86,8 @@ def aw_dw_02_etl_incremental():
     )
     [*cargas_dim, extrair_vendas] >> carregar_fato
 
-    # ---------- Validacao ----------
     @task
     def validar_reconciliacao():
-        """Compara quantidade de itens e receita entre a origem e o DW."""
         oltp = PostgresHook(postgres_conn_id=OLTP_CONN)
         dw = PostgresHook(postgres_conn_id=DW_CONN)
         qtd_o, rec_o = oltp.get_first(
@@ -129,7 +103,6 @@ def aw_dw_02_etl_incremental():
             raise ValueError("Reconciliacao falhou: origem e DW divergem. Marca d'agua NAO sera avancada.")
         return {"itens": qtd_d, "receita": float(rec_d or 0)}
 
-    # ---------- Marca d'agua (so depois de tudo validado) ----------
     @task
     def atualizar_marcas_dagua(resultados: list):
         dw = PostgresHook(postgres_conn_id=DW_CONN)
@@ -152,6 +125,5 @@ def aw_dw_02_etl_incremental():
 
     validar = validar_reconciliacao()
     carregar_fato >> validar >> atualizar_marcas_dagua(resultados) >> fim
-
 
 aw_dw_02_etl_incremental()

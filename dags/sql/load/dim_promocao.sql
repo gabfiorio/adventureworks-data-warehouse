@@ -1,4 +1,3 @@
--- Carga SCD1: promocoes
 INSERT INTO dw.dim_promocao (id_promocao, descricao, percentual_desconto, tipo_promocao,
                              categoria_promocao, data_inicio, data_fim)
 SELECT id_promocao, descricao, percentual_desconto, tipo_promocao,

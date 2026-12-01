@@ -1,8 +1,3 @@
--- Extracao incremental: itens de pedido de venda (grao da fato)
--- Um item entra no delta se ele OU o cabecalho do pedido foi alterado.
--- Custo unitario: custo vigente na data do pedido (historico de custos);
--- se nao houver historico, usa o custo padrao atual do produto.
--- Imposto e frete do cabecalho sao rateados pelo valor liquido do item.
 SELECT
     d.salesorderdetailid                       AS id_detalhe_pedido,
     h.salesorderid                             AS id_pedido,

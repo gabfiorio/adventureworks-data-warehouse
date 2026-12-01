@@ -1,4 +1,3 @@
--- Carga SCD1: insere clientes novos e sobrescreve os alterados
 INSERT INTO dw.dim_cliente (id_cliente, nome_cliente, tipo_cliente, cidade, estado_provincia, pais)
 SELECT id_cliente, nome_cliente, tipo_cliente, cidade, estado_provincia, pais
 FROM stg.cliente

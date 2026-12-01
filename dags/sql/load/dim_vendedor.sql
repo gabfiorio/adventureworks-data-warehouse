@@ -1,4 +1,3 @@
--- Carga SCD1: vendedores
 INSERT INTO dw.dim_vendedor (id_vendedor, nome_vendedor, cargo, cota_vendas, comissao_pct)
 SELECT id_vendedor, nome_vendedor, cargo, cota_vendas, comissao_pct
 FROM stg.vendedor

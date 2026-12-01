@@ -1,16 +1,12 @@
--- =====================================================================
--- 01 - Dimensao Data (gerada, nao vem da origem)
---   Ano fiscal AdventureWorks: inicia em 1o de julho.
--- =====================================================================
 CREATE TABLE IF NOT EXISTS dw.dim_data (
-    chave_data        INTEGER PRIMARY KEY,         -- formato AAAAMMDD
+    chave_data        INTEGER PRIMARY KEY,
     data_completa     DATE        NOT NULL UNIQUE,
     dia               SMALLINT    NOT NULL,
-    dia_semana        SMALLINT    NOT NULL,        -- 1 = domingo ... 7 = sabado
+    dia_semana        SMALLINT    NOT NULL,
     nome_dia_semana   VARCHAR(15) NOT NULL,
     mes               SMALLINT    NOT NULL,
     nome_mes          VARCHAR(15) NOT NULL,
-    ano_mes           CHAR(7)     NOT NULL,        -- AAAA-MM
+    ano_mes           CHAR(7)     NOT NULL,
     trimestre         SMALLINT    NOT NULL,
     semestre          SMALLINT    NOT NULL,
     ano               SMALLINT    NOT NULL,

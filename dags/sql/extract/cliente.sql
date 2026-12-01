@@ -1,5 +1,3 @@
--- Extracao incremental: clientes (pessoas fisicas e lojas/revendas)
--- Considera alteracoes no cliente, na pessoa, na loja ou no endereco.
 SELECT id_cliente, nome_cliente, tipo_cliente, cidade, estado_provincia, pais, data_modificacao
 FROM (
     SELECT DISTINCT ON (c.customerid)

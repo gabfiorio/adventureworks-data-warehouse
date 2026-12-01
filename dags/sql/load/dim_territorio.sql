@@ -1,4 +1,3 @@
--- Carga SCD1: territorios
 INSERT INTO dw.dim_territorio (id_territorio, nome_territorio, pais, grupo_territorio)
 SELECT id_territorio, nome_territorio, pais, grupo_territorio
 FROM stg.territorio

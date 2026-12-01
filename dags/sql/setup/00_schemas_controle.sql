@@ -1,14 +1,7 @@
--- =====================================================================
--- 00 - Schemas e tabelas de controle da ETL
---   stg  : area de staging (recebe apenas o delta de cada execucao)
---   dw   : modelo dimensional (Star Schema)
---   ctrl : metadados da ETL incremental (marca d'agua e log)
--- =====================================================================
 CREATE SCHEMA IF NOT EXISTS stg;
 CREATE SCHEMA IF NOT EXISTS dw;
 CREATE SCHEMA IF NOT EXISTS ctrl;
 
--- Marca d'agua (watermark): maior data de modificacao ja carregada por tabela
 CREATE TABLE IF NOT EXISTS ctrl.marca_dagua (
     tabela              VARCHAR(50) PRIMARY KEY,
     ultima_extracao_em  TIMESTAMP   NOT NULL DEFAULT '1900-01-01',
@@ -20,7 +13,6 @@ INSERT INTO ctrl.marca_dagua (tabela) VALUES
     ('promocao'), ('metodo_envio'), ('vendas')
 ON CONFLICT (tabela) DO NOTHING;
 
--- Log de cada execucao: quantas linhas cada tabela trouxe da origem
 CREATE TABLE IF NOT EXISTS ctrl.log_etl (
     id_log            SERIAL PRIMARY KEY,
     dag_run_id        VARCHAR(250),
@@ -31,9 +23,6 @@ CREATE TABLE IF NOT EXISTS ctrl.log_etl (
     executado_em      TIMESTAMP   NOT NULL DEFAULT now()
 );
 
--- ---------------------------------------------------------------------
--- Staging: mesma estrutura das consultas de extracao (sem chaves)
--- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS stg.cliente (
     id_cliente INTEGER, nome_cliente VARCHAR(150), tipo_cliente VARCHAR(30),
     cidade VARCHAR(100), estado_provincia VARCHAR(100), pais VARCHAR(100),

@@ -1,4 +1,3 @@
--- Extracao incremental: vendedores (funcionarios com cadastro de vendas)
 SELECT id_vendedor, nome_vendedor, cargo, cota_vendas, comissao_pct, data_modificacao
 FROM (
     SELECT

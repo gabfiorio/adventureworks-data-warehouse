@@ -1,4 +1,3 @@
--- Extracao incremental: territorios de venda
 SELECT
     t.territoryid          AS id_territorio,
     t.name                 AS nome_territorio,

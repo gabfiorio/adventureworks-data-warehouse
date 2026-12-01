@@ -1,8 +1,3 @@
--- =====================================================================
--- 02 - Dimensoes (SCD Tipo 1: alteracao sobrescreve o valor anterior)
---   Cada dimensao tem chave substituta (SERIAL) + chave de negocio (UNIQUE).
---   Membro -1 = "Desconhecido / Nao se aplica" para evitar FK nula na fato.
--- =====================================================================
 CREATE TABLE IF NOT EXISTS dw.dim_cliente (
     chave_cliente     SERIAL PRIMARY KEY,
     id_cliente        INTEGER NOT NULL UNIQUE,
@@ -69,7 +64,6 @@ CREATE TABLE IF NOT EXISTS dw.dim_metodo_envio (
     data_atualizacao    TIMESTAMP NOT NULL DEFAULT now()
 );
 
--- Membros "desconhecido" (chave -1)
 INSERT INTO dw.dim_cliente (chave_cliente, id_cliente, nome_cliente, tipo_cliente)
 VALUES (-1, -1, 'Desconhecido', 'N/A') ON CONFLICT DO NOTHING;
 INSERT INTO dw.dim_produto (chave_produto, id_produto, nome_produto, categoria)

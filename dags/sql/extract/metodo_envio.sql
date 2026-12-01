@@ -1,4 +1,3 @@
--- Extracao incremental: metodos de envio
 SELECT
     shipmethodid   AS id_metodo_envio,
     name           AS nome_metodo_envio,

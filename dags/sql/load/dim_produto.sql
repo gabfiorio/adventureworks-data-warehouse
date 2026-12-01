@@ -1,4 +1,3 @@
--- Carga SCD1: produtos
 INSERT INTO dw.dim_produto (id_produto, nome_produto, numero_produto, cor, tamanho,
                             subcategoria, categoria, linha_produto, custo_padrao, preco_tabela)
 SELECT id_produto, nome_produto, numero_produto, cor, tamanho,

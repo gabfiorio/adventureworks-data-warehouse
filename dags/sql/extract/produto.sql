@@ -1,4 +1,3 @@
--- Extracao incremental: produtos com subcategoria e categoria (desnormalizado)
 SELECT id_produto, nome_produto, numero_produto, cor, tamanho, subcategoria, categoria,
        linha_produto, custo_padrao, preco_tabela, data_modificacao
 FROM (
