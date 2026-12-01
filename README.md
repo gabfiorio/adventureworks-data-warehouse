@@ -140,7 +140,7 @@ Entre as dimensões implementadas estão:
 ![Modelo estrela do DW](diagrams/star_schema.png)
 
 O dicionário de dados completo (colunas, tipos, chaves, descrição e origem no OLTP) está em
-[`docs/dicionario_dados.md`](docs/dicionario_dados.md).
+[`docs/dicionario_dados.md`](docs/dicionario_dados.md)
 
 **Schemas utilizados:**
 
